@@ -1,0 +1,176 @@
+{
+  "tube": {
+    "distanceM": 6,
+    "remainValidRings": 1,
+    "highChannels": 3,
+    "settle": 3,
+    "checkWindow": [
+      15,
+      56
+    ]
+  },
+  "regimes": {
+    "draw": {
+      "speedMps": [
+        28,
+        52
+      ],
+      "rev": "k1"
+    },
+    "return": {
+      "speedMps": [
+        20,
+        45
+      ],
+      "rev": "k2"
+    }
+  },
+  "rings": {
+    "near": [
+      "N1",
+      "N2"
+    ],
+    "far": [
+      "F1",
+      "F2"
+    ]
+  },
+  "boxes": {
+    "mux": {
+      "timingErrorMs": [
+        0,
+        2
+      ]
+    },
+    "solo": {
+      "timingErrorMs": [
+        1,
+        4
+      ]
+    }
+  },
+  "events": [
+    {
+      "device": "key",
+      "kind": "reference",
+      "tick": 12,
+      "key": "k1",
+      "mode": "draw"
+    },
+    {
+      "device": "F1",
+      "kind": "pressurePhase",
+      "span": [
+        17,
+        23
+      ],
+      "key": "k1",
+      "box": "mux",
+      "hz": 8,
+      "deg": [
+        175,
+        195
+      ]
+    },
+    {
+      "device": "N1",
+      "kind": "pressurePhase",
+      "span": [
+        17,
+        23
+      ],
+      "key": "k1",
+      "box": "mux",
+      "hz": 8,
+      "deg": [
+        8,
+        15
+      ]
+    },
+    {
+      "device": "gate",
+      "kind": "mode",
+      "tick": 25,
+      "mode": "return"
+    },
+    {
+      "device": "desk",
+      "kind": "request",
+      "tick": 26,
+      "head": "F1",
+      "box": "solo"
+    },
+    {
+      "device": "key",
+      "kind": "gap",
+      "span": [
+        24,
+        30
+      ]
+    },
+    {
+      "device": "F1",
+      "kind": "boxRead",
+      "tick": 28,
+      "box": "mux"
+    },
+    {
+      "device": "key",
+      "kind": "reference",
+      "tick": 30,
+      "key": "k2",
+      "mode": "return"
+    },
+    {
+      "device": "F1",
+      "kind": "boxRead",
+      "tick": 31,
+      "box": "solo"
+    },
+    {
+      "device": "F1",
+      "kind": "pressurePhase",
+      "span": [
+        31,
+        34
+      ],
+      "key": "k2",
+      "box": "solo",
+      "hz": 8,
+      "deg": [
+        170,
+        188
+      ]
+    },
+    {
+      "device": "N1",
+      "kind": "pressurePhase",
+      "span": [
+        34,
+        42
+      ],
+      "key": "k2",
+      "box": "mux",
+      "hz": 8,
+      "deg": [
+        4,
+        9
+      ]
+    },
+    {
+      "device": "F1",
+      "kind": "pressurePhase",
+      "span": [
+        34,
+        42
+      ],
+      "key": "k2",
+      "box": "solo",
+      "hz": 8,
+      "deg": [
+        154,
+        165
+      ]
+    }
+  ]
+}
